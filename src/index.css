@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-title: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+  :root {
+    --bg: #000000;
+    --bg2: rgba(255, 255, 255, 0.04);
+    --bg3: rgba(255, 255, 255, 0.08);
+    --bg4: rgba(255, 255, 255, 0.12);
+    --bg5: rgba(255, 255, 255, 0.16);
+    --border: rgba(255, 255, 255, 0.12);
+    --border2: rgba(255, 255, 255, 0.08);
+    --border3: rgba(255, 255, 255, 0.2);
+    --text: #ffffff;
+    --text2: #888888;
+    --text3: #666666;
+    --text4: #444444;
+    --forge: #0070f3;
+    --forge2: #3291ff;
+    --blue: #0070f3;
+    --bluebg: rgba(0, 112, 243, 0.1);
+    --blueborder: rgba(0, 112, 243, 0.25);
+    --green: #00ff83;
+    --greenbg: rgba(0, 255, 131, 0.1);
+    --greenborder: rgba(0, 255, 131, 0.25);
+    --red: #ff0000;
+    --redbg: rgba(255, 0, 0, 0.1);
+    --redborder: rgba(255, 0, 0, 0.25);
+    --purple: #f81ce5;
+    --purplebg: rgba(248, 28, 229, 0.1);
+    --purpleborder: rgba(248, 28, 229, 0.25);
+    --amber: #f5a623;
+    --amberbg: rgba(245, 166, 35, 0.1);
+    --amberborder: rgba(245, 166, 35, 0.25);
+  }
+
+  * { box-sizing: border-box; }
+  html, body, #root {
+    height: 100%;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 0% 0%, #111 0%, transparent 40%),
+      radial-gradient(circle at 100% 100%, #161616 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, #0a0a0a 0%, #000 100%);
+    color: var(--text);
+    font-size: 14px;
+  }
+  body { margin: 0; overflow: hidden; }
+  button, input, textarea, select { font: inherit; }
+}
+
+@layer components {
+  .tb-btn {
+    @apply flex items-center gap-1.5 py-[7px] px-4 rounded-md border border-[var(--border2)] bg-[var(--bg3)] text-[var(--text)] text-[13px] cursor-pointer font-medium transition-all whitespace-nowrap;
+    backdrop-filter: blur(10px);
+  }
+  .tb-btn:hover { @apply border-[var(--border)] bg-[var(--bg4)] text-white; }
+  .tb-btn.p { @apply bg-white text-black border-white font-semibold; }
+  .tb-btn.p:hover { @apply bg-[#f0f0f0]; }
+
+  .stat {
+    @apply bg-[var(--bg2)] border border-[var(--border)] rounded-xl py-5 px-6 relative overflow-hidden;
+    backdrop-filter: blur(12px);
+  }
+  .stat-lbl { @apply text-[11px] uppercase tracking-[0.1em] text-[var(--text2)] font-semibold mb-2 block; }
+  .stat-val { @apply font-title text-[32px] font-bold text-[var(--text)] tracking-[-0.03em] leading-none; }
+  .stat-sub { @apply text-[12px] text-[var(--text2)] mt-1.5; }
+  .stat-glow { @apply absolute -top-5 -right-5 w-24 h-24 rounded-full opacity-[0.1] blur-[15px]; }
+
+  .card {
+    @apply bg-[var(--bg2)] border border-[var(--border)] rounded-xl p-5 flex flex-col gap-4;
+    backdrop-filter: blur(12px);
+  }
+  .card-hd { @apply text-[11px] uppercase tracking-[0.1em] text-[var(--text2)] font-semibold flex items-center justify-between m-0; }
+  .card-link { @apply text-[var(--forge)] cursor-pointer tracking-normal text-[12px] normal-case; }
+
+  .badge {
+    @apply inline-flex items-center py-[2px] px-[10px] rounded-full text-[11px] font-bold uppercase tracking-[0.05em] border border-transparent leading-none;
+  }
+  .badge-draft { @apply bg-[var(--bg3)] text-[var(--text2)] border-[var(--border2)]; }
+  .badge-sent { @apply bg-[var(--bluebg)] text-[var(--blue)] border-[var(--blueborder)]; }
+  .badge-accepted { @apply bg-[var(--greenbg)] text-[var(--green)] border-[var(--greenborder)]; }
+  .badge-rejected { @apply bg-[var(--redbg)] text-[var(--red)] border-[var(--redborder)]; }
+  .badge-lead { @apply bg-[var(--bluebg)] text-[var(--blue)] border-[var(--blueborder)]; }
+  .badge-active { @apply bg-[var(--greenbg)] text-[var(--green)] border-[var(--greenborder)]; }
+  .badge-prospect { @apply bg-[var(--purplebg)] text-[var(--purple)] border-[var(--purpleborder)]; }
+  .badge-inactive { @apply bg-[var(--bg3)] text-[var(--text2)] border-[var(--border2)]; }
+
+  .f-row { @apply mb-4; }
+  .f-label { @apply text-[11px] uppercase tracking-[0.1em] text-[var(--text2)] font-semibold mb-2 block; }
+  .f-inp { @apply w-full bg-[var(--bg3)] border border-[var(--border)] rounded-md py-2.5 px-3.5 text-[var(--text)] text-[14px] outline-none transition-colors; backdrop-filter: blur(10px); }
+  .f-inp:focus { @apply border-[var(--forge)]; }
+  .f-inp::placeholder { @apply text-[var(--text3)]; }
+  .f-sel { @apply appearance-none cursor-pointer; }
+  .f-textarea { @apply resize-y min-h-[80px] leading-relaxed; }
+
+  .btn { @apply py-2 px-[18px] rounded-md border-none cursor-pointer text-[14px] font-semibold transition-all inline-flex items-center gap-1.5 whitespace-nowrap justify-center; }
+  .btn-ghost { @apply bg-[var(--bg3)] border border-[var(--border2)] text-[var(--text2)]; backdrop-filter: blur(10px); }
+  .btn-ghost:hover { @apply text-[var(--text)] border-[var(--border3)] bg-[var(--bg4)]; }
+  .btn-primary { @apply bg-white text-black border border-white; }
+  .btn-primary:hover { @apply bg-[#f0f0f0]; }
+  .btn-green { @apply bg-[var(--greenbg)] text-[var(--green)] border border-[var(--greenborder)]; backdrop-filter: blur(10px); }
+  .btn-red { @apply bg-[var(--redbg)] text-[var(--red)] border border-[var(--redborder)]; backdrop-filter: blur(10px); }
+  .btn-blue { @apply bg-[var(--bluebg)] text-[var(--blue)] border border-[var(--blueborder)]; backdrop-filter: blur(10px); }
+  .btn-sm { @apply py-1.5 px-3 text-[12px] rounded border; }
+  .btn-icon { @apply p-1.5 rounded bg-[var(--bg3)] border border-[var(--border)] text-[var(--text2)] cursor-pointer text-[14px] leading-none transition-all; backdrop-filter: blur(10px); }
+  .btn-icon:hover { @apply text-[var(--red)] border-[var(--redborder)] bg-[var(--bg4)]; }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--border3); }
+}
